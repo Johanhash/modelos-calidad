@@ -1,65 +1,99 @@
-import Image from "next/image";
+import { modelsData } from "@/data/modelsData";
 
-export default function Home() {
+export default function QualityModelsBlog() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-black text-neutral-200 py-20 px-6 sm:px-12 font-sans selection:bg-cyan-500 selection:text-black">
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Header con el tercer color (Cyan) */}
+        <header className="mb-20 text-center">
+          <p className="text-cyan-400 tracking-widest uppercase text-sm font-bold mb-4">
+            Blog Personal
           </p>
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-white mb-6">
+            Modelos de <span className="text-cyan-400">Calidad</span>
+          </h1>
+          <p className="max-w-2xl mx-auto text-neutral-400 text-lg">
+            Pasa el cursor sobre cada modelo para descubrir su perfil, biografía y detalles clave de su implementación.
+          </p>
+        </header>
+
+        {/* Grid de Tarjetas Interactivas */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {modelsData.map((model) => {
+            // Asignamos el ícono a una variable con mayúscula para que React lo renderice como componente
+            const IconComponent = model.icon;
+
+            return (
+              <article 
+                key={model.id} 
+                // La clase 'group' es la magia para que el hover afecte a los elementos internos
+                className="group relative h-96 bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden cursor-default shadow-lg hover:border-cyan-500/50 transition-colors duration-300"
+              >
+                
+                {/* VISTA FRONTAL (Lo que se ve antes de pasar el mouse) */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300 group-hover:opacity-0">
+                  
+                  {/* --- AQUÍ ESTÁ EL CAMBIO: Ícono en lugar del número --- */}
+                  <div className="w-20 h-20 bg-cyan-950/40 text-cyan-400 rounded-full flex items-center justify-center mb-6 border border-cyan-800/50 shadow-[0_0_15px_rgba(34,211,238,0.15)]">
+                    {IconComponent && <IconComponent className="w-10 h-10" />}
+                  </div>
+                  {/* --------------------------------------------------------- */}
+
+                  <h2 className="text-3xl font-bold text-white tracking-tight">
+                    {model.name}
+                  </h2>
+                  <p className="text-neutral-500 mt-4 text-sm font-mono">
+                    Desarrollado en {model.creationYear}
+                  </p>
+                </div>
+
+                {/* VISTA TRASERA (Lo que aparece al pasar el mouse) */}
+                <div className="absolute inset-0 bg-neutral-950/95 backdrop-blur-sm p-6 flex flex-col justify-start opacity-0 group-hover:opacity-100 transition-opacity duration-300 overflow-y-auto custom-scrollbar">
+                  
+                  <h3 className="text-xl font-bold text-cyan-400 mb-4 border-b border-neutral-800 pb-2">
+                    {model.name}
+                  </h3>
+
+                  {/* Info Personal */}
+                  <div className="mb-4">
+                    <h4 className="text-xs text-neutral-500 uppercase tracking-widest font-bold mb-2">
+                      [ Info Personal ]
+                    </h4>
+                    <ul className="text-sm text-neutral-300 space-y-1">
+                      <li><span className="text-white font-semibold">Edad:</span> {model.age} años (Creado en {model.creationYear})</li>
+                      <li><span className="text-white font-semibold">Aplicaciones:</span> {model.applications}</li>
+                    </ul>
+                  </div>
+
+                  {/* Biografía */}
+                  <div className="mb-4">
+                    <h4 className="text-xs text-neutral-500 uppercase tracking-widest font-bold mb-2">
+                      [ Biografía ]
+                    </h4>
+                    <p className="text-sm text-neutral-300">
+                      <span className="text-white font-semibold">¿En qué consiste?</span><br />
+                      {model.consistsOf}
+                    </p>
+                  </div>
+
+                  {/* Breve Descripción */}
+                  <div className="mt-auto pt-4 border-t border-neutral-800">
+                    <h4 className="text-xs text-cyan-400 uppercase tracking-widest font-bold mb-1">
+                      Breve Descripción
+                    </h4>
+                    <p className="text-sm text-neutral-400 italic">
+                      {model.brief}
+                    </p>
+                  </div>
+
+                </div>
+              </article>
+            );
+          })}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+      </div>
+    </main>
   );
 }
